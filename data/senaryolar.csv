@@ -1,0 +1,12 @@
+sid,kind,technique,asset,start_s,duration_s,title,impact,technique_name
+S01,scan,T0846,*,30180,600,Ağ keşfi: tüm PLC'lere tarama,Saldırı öncesi keşif; proses etkilenmez,Remote System Discovery
+S02,weld_calib,T0836,PLC_BS1,39600,2400,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),Zayıf punta kaynağı → gövde dayanımı / kalite sabotajı,Modify Parameter
+S03,oven_spoof,T0856,PLC_PO1,55680,2700,Fırın sıcaklık sensörü -15 °C sahte gösterildi,"Fırın gerçekte aşırı ısınır → boya kusuru, yangın riski",Spoof Reporting Message
+S04,conv_cmd,T0855,PLC_AS1,118680,900,Konveyöre yetkisiz hız komutları,"Hat dengesizliği, işçi güvenliği riski",Unauthorized Command Message
+S05,torque_param,T0836,PLC_AS1,144120,1800,Sıkma torku parametresi %6 düşürüldü,Emniyet kritik cıvatalar gevşek → geri çağırma riski,Modify Parameter
+S06,prog_download,T0843,PLC_BS1,181920,300,Gece vardiyası dışında PLC'ye program indirme,Kontrol mantığı değiştirildi (kalıcılık),Program Download
+S07,cool_valve,T0831,PLC_BS1,198900,900,Değiştirilen mantık soğutma vanasını kapalı tutuyor,"Elektrot aşırı ısınır → ekipman hasarı, duruş",Manipulation of Control
+S08,dos,T0814,PLC_PO1,215640,600,Boyahane PLC'sine paket seli (DoS),"İzleme kaybı, bayat veri",Denial of Service
+S09,mitm_replay,T0830,PLC_AS1,287940,1800,Montaj hattında araya girme + veri tekrarı,Operatör eski veriyi görür (görünüm manipülasyonu),Adversary-in-the-Middle
+S10,air_drift,T0856,PLC_UT,312780,3600,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",Gerçek basınç düşer → kaynak kuvveti düşer,Spoof Reporting Message
+S11,fan_bruteforce,T0806,PLC_PO1,380160,600,Fırın fanı çıkışı hızla aç/kapa yapıldı,"Mekanik yıpranma, hava debisi dalgalanması",Brute Force I/O

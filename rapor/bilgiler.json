@@ -1,0 +1,15 @@
+{
+  "universite": "AFYON KOCATEPE ÜNİVERSİTESİ",
+  "fakulte": "[FAKÜLTE ADI]",
+  "bolum": "[BÖLÜM ADI]",
+  "ders": "VERİ MADENCİLİĞİ DERSİ",
+  "rapor_turu": "DÖNEM PROJESİ RAPORU",
+  "baslik": "OTOMOTİV ÜRETİM TESİSLERİNDE OPERASYONEL TEKNOLOJİ (OT) GÜVENLİĞİ İÇİN PROSES DEĞİŞMEZİ MADENCİLİĞİNE DAYALI DENETİMSİZ ANOMALİ TESPİT SİSTEMİ",
+  "baslik_en": "An Unsupervised Anomaly Detection System Based on Process Invariant Mining for Operational Technology (OT) Security in Automotive Manufacturing Plants",
+  "ogrenci": "Batuhan YAVUZ",
+  "numara": "212923018",
+  "danisman": "[DERSİN ÖĞRETİM ÜYESİ]",
+  "sehir": "AFYONKARAHİSAR",
+  "tarih": "Aralık 2026",
+  "github": "https://github.com/batuhanyavuzBT/ot-sentinel"
+}

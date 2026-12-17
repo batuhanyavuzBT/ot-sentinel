@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OT Sentinel — Canlı İzleme</title>
+<style>
+/* Tasarım dili: endüstriyel operatör ekranı (yüksek performanslı HMI yaklaşımı):
+   nötr gri zemin, düz paneller; renk yalnızca alarm durumunda kullanılır. */
+:root{--bg:#dfe2e5;--panel:#f3f4f5;--paper:#f3f4f5;--paper2:#e6e8ea;--ink:#1f2a33;--ink2:#5b6670;--hair:#c3c8cd;--grid:#d9dde0;
+  --bar:#2c3740;--pen:#1f5fbf;--red:#cf2e2e;--amber:#c98200;--lit:#cf2e2e;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--sans)}
+.top{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px 20px}
+.top h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.02em}
+.top h1 span{font-weight:400;opacity:.65;margin-left:8px;font-size:13px}
+.kv{font-size:12px;opacity:.7}.kv b{display:block;font-size:14px;font-weight:500;opacity:1;font-variant-numeric:tabular-nums;color:#fff}
+.top .kv{opacity:1;color:#aab4bd}
+.stamp{margin-left:auto;font-size:14px;font-weight:700;letter-spacing:.06em;padding:8px 20px;text-transform:uppercase;border:1px solid #55626d;color:#c9d1d8}
+.stamp.ALARM{background:var(--red);border-color:var(--red);color:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:#8f1f1f}}
+@media (prefers-reduced-motion:reduce){.stamp.ALARM{animation:none}}
+#truthbox{padding:6px 20px;background:#cfd4d8;font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--hair)}
+#truthbox.hot{background:#f6e3c0;color:var(--ink)}
+#truthbox small{font-weight:600;margin-right:8px}
+.cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:12px;padding:12px 20px 20px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--hair);padding:10px 14px 12px;margin-bottom:12px;min-width:0}
+h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2 small{font-weight:400;text-transform:none;letter-spacing:0;font-size:11.5px}
+svg{display:block;width:100%}
+svg text{font-family:var(--sans);fill:var(--ink)}
+.lbl{font-weight:600;letter-spacing:.03em}
+.annun{display:grid;gap:6px}
+.win{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;padding:6px 10px;background:var(--paper2);border-left:4px solid var(--hair)}
+.win b{font-weight:500}.win span{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px}
+.win i{display:none}
+.win em{grid-column:1/-1;height:5px;background:#cfd4d8;position:relative;display:block}
+.win em:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--ink2)}
+.win em:after{content:"";position:absolute;left:33.3%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.win.lit{border-left-color:var(--red);background:#f7dcdc}.win.lit span{color:var(--red)}.win.lit em:before{background:var(--red)}
+.log{max-height:470px;overflow:auto}
+.entry{padding:8px 0;border-bottom:1px solid var(--hair)}
+.entry:last-child{border-bottom:0}
+.entry .t{color:var(--ink2);font-variant-numeric:tabular-nums}.entry .a{font-weight:600}
+.sev{font-size:11px;font-weight:700;padding:1px 6px;border:1px solid currentColor;letter-spacing:.04em}
+.sev.Kritik{color:#fff;background:var(--red);border-color:var(--red)}.sev.Yüksek{color:var(--red)}.sev.Orta{color:var(--amber)}.sev.Düşük{color:var(--ink2)}
+.entry .live{color:var(--red);font-weight:700;font-size:11.5px}
+.entry .why{color:var(--ink2);margin-top:2px}
+.entry u{text-decoration:none;font-family:var(--mono);font-size:12px;background:var(--paper2);padding:0 4px}
+.empty{color:var(--ink2);padding:6px 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:3px 8px;font-size:11.5px;display:none;z-index:5}
+</style>
+
+<div class="top">
+  <h1>OT Sentinel<span>Otomotiv tesisi · kontrol sistemi anomali izleme</span></h1>
+  <div class="kv">Simülasyon zamanı<b id="time">–</b></div>
+  <div class="kv">Oynatma hızı<b id="speed">–</b></div>
+  <div class="kv">Skor / eşik<b id="ratio">–</b></div>
+  <div class="kv">Açık olay<b id="open">0</b></div>
+  <div id="stamp" class="stamp NORMAL" role="status" aria-live="polite">Bağlanıyor</div>
+</div>
+<div id="truthbox"><small>Gerçek durum (yalnız gösterim verisinde bilinir):</small><span id="truth">–</span></div>
+
+<div class="cols">
+  <div>
+    <section><h2>Tesis genel görünümü <small>kırmızı çerçeve = alarm altındaki varlık</small></h2>
+      <svg id="mimic" viewBox="0 0 1000 372" role="img" aria-label="Tesis şeması ve varlık durumları"></svg></section>
+    <section><h2>Anomali skoru / eşik <small>son 60 dk · logaritmik · kesikli çizgi = alarm eşiği</small></h2>
+      <svg id="strip" viewBox="0 0 1000 210" role="img" aria-label="Anomali skoru eğilimi"></svg></section>
+  </div>
+  <div>
+    <section><h2>Dedektörler <small>skor / kendi eşiği</small></h2><div id="annun" class="annun"></div></section>
+    <section><h2>Olaylar <small>en yeni üstte</small></h2><div id="log" class="log"><div class="empty">Kayıt yok.</div></div></section>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tr = (v, d = 2) => Number(v).toFixed(d).replace('.', ',');
+let last = null;
+
+/* ---------- Şema 1: tek hat diyagramı ---------- */
+const ST = {PLC_BS1: 20, PLC_PO1: 265, PLC_AS1: 510, PLC_UT: 755};           // istasyon sol kenarları
+const SYM = {                                                                  // çizgisel semboller (yerel 0..90 × 0..54)
+  PLC_BS1: '<path d="M38 2v18M52 2v18M33 20h10v8h-10zM47 20h10v8h-10zM38 28v6M52 28v6M30 38h30M45 38v14M24 52h42"/><path d="M40 34l5 3 5-3" stroke-width="1"/>',
+  PLC_PO1: '<path d="M8 12h74v38H8zM8 22h74"/><path d="M22 44c0-6 6-6 6-12M40 44c0-6 6-6 6-12M58 44c0-6 6-6 6-12" stroke-width="1.2"/><path d="M70 12V4h8" />',
+  PLC_AS1: '<circle cx="16" cy="40" r="9"/><circle cx="74" cy="40" r="9"/><path d="M16 31h58M16 49h58"/><path d="M38 8l7-4 7 4v8l-7 4-7-4z"/><path d="M45 20v11" stroke-width="1"/>',
+  PLC_UT:  '<circle cx="24" cy="30" r="17"/><path d="M12 18l26 7M12 42l26-7"/><path d="M41 30h14M55 12h24v36H55z"/><path d="M67 12V5" />',
+};
+function mimic(st) {
+  const A = Object.fromEntries(st.assets.map(a => [a.id, a]));
+  const active = st.incidents.filter(i => i.active);
+  const mes = A.MES || {readouts: []};
+  let g = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--red)" stroke-width="1.6"/></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7z" fill="var(--ink)"/></marker></defs>`;
+  // MES ve kontrol ağı
+  g += `<rect x="395" y="6" width="210" height="46" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="405" y="23" class="lbl" font-size="13">MES · ÜRETİM YÜRÜTME</text>
+        <text x="405" y="42" font-size="11.5">${mes.readouts.map(r => esc(r[0]) + ': ' + esc(r[1])).join('   ')}</text>
+        <line x1="500" y1="52" x2="500" y2="80" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="40" y1="80" x2="960" y2="80" stroke="var(--ink)" stroke-width="2.5"/>
+        <text x="40" y="73" class="lbl" font-size="11" fill="var(--ink2)">KONTROL AĞI — ENDÜSTRİYEL ETHERNET</text>
+        <text x="960" y="73" font-size="10.5" text-anchor="end" style="fill:var(--ink2)">◉ pasif dinleme noktası</text>`;
+  for (const [id, x] of Object.entries(ST)) {
+    const a = A[id]; if (!a) continue;
+    const alarm = a.state === "alarm", rel = a.state === "iliskili";
+    const col = alarm ? "var(--red)" : rel ? "var(--amber)" : "var(--ink)";
+    g += `<line x1="${x + 112}" y1="80" x2="${x + 112}" y2="106" stroke="var(--ink)" stroke-width="1.5"/>`;
+    g += `<rect x="${x}" y="106" width="225" height="200" fill="${alarm ? '#f7dcdc' : '#fff'}"/>`;
+    g += `<rect x="${x}" y="106" width="225" height="200" fill="none" stroke="${col}" stroke-width="${alarm ? 3 : 1.5}" ${rel ? 'stroke-dasharray="7 4"' : ''}/>
+          <line x1="${x}" y1="130" x2="${x + 225}" y2="130" stroke="${col}" stroke-width="1"/>
+          <text x="${x + 8}" y="123" class="lbl" font-size="14" style="fill:${col}">${esc(id)}</text>
+          <text x="${x + 217}" y="123" font-size="10.5" text-anchor="end" style="fill:${col}">${alarm ? '● ALARM' : rel ? '◐ İLİŞKİLİ' : 'NORMAL'}</text>
+          <g transform="translate(${x + 10},138)" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">${SYM[id]}</g>
+          <text x="${x + 110}" y="150" font-size="10" style="fill:var(--ink2)">${esc(a.zone).toUpperCase()}</text>`;
+    a.readouts.forEach((r, k) => {
+      const y = 214 + k * 21;
+      g += `<text x="${x + 8}" y="${y}" font-size="11" style="fill:var(--ink2)">${esc(r[0])}</text>
+            <text x="${x + 217}" y="${y}" font-size="13" text-anchor="end">${esc(r[1])}</text>
+            <line x1="${x + 8}" y1="${y + 5}" x2="${x + 217}" y2="${y + 5}" stroke="var(--hair)" stroke-width=".7"/>`;
+    });
+  }
+  // fiziksel bağımlılık: basınçlı hava → kaynak kuvveti
+  g += `<path d="M867 306v26H132v-22" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+        <text x="500" y="327" font-size="10.5" text-anchor="middle" style="fill:var(--ink2)">basınçlı hava hattı — elektrot kuvvetini besler</text>`;
+  // kırmızı kalem notu: süren olayın kök nedeni
+  if (active.length) {
+    const i = active[0], x = (ST[i.asset] ?? 395) + 8;
+    g += `<text x="${Math.min(x, 560)}" y="356" font-size="12.5" style="fill:var(--red);font-weight:600">▲ ${esc(i.asset)}: ${esc(i.features[0].desc)} beklenenden sapıyor`
+      + (i.techniques[0] ? ` — olası teknik ${esc(i.techniques[0].id)}` : '') + `</text>`;
+  }
+  $("mimic").innerHTML = g;
+}
+
+/* ---------- Şema 2: şerit kayıt ---------- */
+const W = 1000, H = 210, L = 44, R = 26, T = 8, B = 22, LO = -1, HI = 2;
+const yOf = r => T + (H - T - B) * (1 - (Math.log10(Math.min(100, Math.max(0.1, r))) - LO) / (HI - LO));
+function strip(st) {
+  const s = st.series, n = s.length, xOf = i => L + (W - L - R) * (n > 1 ? i / (n - 1) : 1);
+  let g = `<defs><pattern id="mm" width="50" height="45" patternUnits="userSpaceOnUse"><path d="M12.5 0H0V12.5" fill="none" stroke="var(--grid)" stroke-width=".7"/></pattern>
+    <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--red)" stroke-width="1.4"/></pattern></defs>
+    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="#fff" stroke="var(--hair)" stroke-width="1"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="url(#mm)" opacity=".6"/>`;
+  for (const v of [0.1, 1, 10, 100]) {
+    const y = yOf(v);
+    if (v === 1) g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="8 5"/>`;
+    g += `<text x="${L - 5}" y="${y + 4}" text-anchor="end" font-size="11">${String(v).replace('.', ',')}</text>`;
+  }
+  let run = null;
+  for (let i = 0; i <= n; i++) {
+    const over = i < n && s[i] > 1;
+    if (over && run === null) run = i;
+    if (!over && run !== null) {
+      g += `<rect x="${xOf(run)}" y="${T}" width="${Math.max(2, xOf(i - 1) - xOf(run))}" height="${H - T - B}" fill="var(--red)" opacity=".12"/>`;
+      run = null;
+    }
+  }
+  if (n) {
+    g += `<polyline fill="none" stroke="var(--pen)" stroke-width="1.8" stroke-linejoin="round" points="${s.map((v, i) => xOf(i).toFixed(1) + ',' + yOf(v).toFixed(1)).join(' ')}"/>`;
+    const py = yOf(s[n - 1]);                                                   // kalem ucu
+    g += `<path d="M${W - R} ${py}l16 -7v14z" fill="${s[n - 1] > 1 ? 'var(--red)' : 'var(--pen)'}"/>`;
+    for (const i of [0, Math.floor(n / 4), Math.floor(n / 2), Math.floor(3 * n / 4), n - 1])
+      g += `<text x="${xOf(i)}" y="${H - 6}" font-size="11" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${st.series_t[i].slice(0, 5)}</text>`;
+  }
+  g += `<line id="cross" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width=".8" visibility="hidden"/>`;
+  $("strip").innerHTML = g;
+}
+$("strip").addEventListener("mousemove", e => {
+  if (!last || !last.series.length) return;
+  const box = $("strip").getBoundingClientRect(), n = last.series.length;
+  const fx = ((e.clientX - box.left) / box.width * W - L) / (W - L - R);
+  const i = Math.max(0, Math.min(n - 1, Math.round(fx * (n - 1))));
+  const x = L + (W - L - R) * (n > 1 ? i / (n - 1) : 1), c = document.getElementById("cross");
+  if (c) { c.setAttribute("x1", x); c.setAttribute("x2", x); c.setAttribute("visibility", "visible"); }
+  const tip = $("tip");
+  tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 28) + "px";
+  tip.textContent = `${last.series_t[i]}  skor/eşik ${tr(last.series[i])}`;
+});
+$("strip").addEventListener("mouseleave", () => { $("tip").style.display = "none"; });
+
+/* ---------- ikaz panosu, olay defteri, antet ---------- */
+function render(st) {
+  last = st;
+  if (!st.time) return;
+  const alarm = st.status === "ALARM";
+  $("stamp").className = "stamp " + st.status;
+  $("stamp").textContent = alarm ? "Saldırı şüphesi" : "Normal";
+  mimic(st); strip(st);
+  $("annun").innerHTML = Object.entries(st.members).map(([k, v]) =>
+    `<div class="win${v > 1 ? ' lit' : ''}"><b>${esc(k)}${v > 1 ? ' — eşik aşıldı' : ''}</b><span>${tr(v)}</span><em style="--w:${Math.max(0, Math.min(100, v / 3 * 100))}%"></em></div>`).join("");
+  $("log").innerHTML = st.incidents.length ? st.incidents.map(i => `
+    <div class="entry"><span class="t">${esc(i.start.slice(11))}</span> <span class="sev ${esc(i.severity)}">${esc(i.severity).toUpperCase()}</span>
+      <span class="a">${esc(i.asset)}</span> <span class="t">${esc(i.ip)} · ${tr(i.duration_min, 0)} dk</span>${i.active ? ' <span class="live">● SÜRÜYOR</span>' : ''}
+      <div>${i.techniques.map(t => `<u>${esc(t.id)}</u> ${esc(t.name)}`).join(" · ") || "teknik önerisi yok"}</div>
+      <div class="why">kök neden: ${i.features.slice(0, 2).map(f => esc(f.desc)).join("; ")}</div></div>`).join("")
+    : '<div class="empty">Kayıt yok.</div>';
+  $("time").textContent = st.time.replace("T", " ");
+  $("speed").textContent = st.done ? "veri bitti" : `${st.speed}×`;
+  $("ratio").textContent = tr(st.ratio);
+  $("open").textContent = st.incidents.filter(i => i.active).length;
+  $("truthbox").className = st.truth ? "hot" : "";
+  $("truth").textContent = st.truth ? `${st.truth.sid} sürüyor: ${st.truth.title}` : "saldırı yok";
+  $("truth").title = $("truth").textContent;
+}
+async function tick() {
+  try { render(await (await fetch("/state", {cache: "no-store"})).json()); }
+  catch (e) { $("stamp").className = "stamp NORMAL"; $("stamp").textContent = "Bağlantı yok"; }
+}
+setInterval(tick, 1000); tick();
+</script>
+</html>

@@ -1,0 +1,111 @@
+senaryo,teknik,hedef,baslik,yakalandi,gecikme_s,onem,dogru_varlik,dogru_teknik,olay,seed
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,30.0,Yüksek,True,True,INC-001,0
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,60.0,Kritik,True,False,INC-002,0
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,175.0,Yüksek,True,True,INC-003,0
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,15.0,Kritik,True,True,INC-004,0
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,15.0,Kritik,True,True,INC-005,0
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,25.0,Kritik,True,True,INC-006,0
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,15.0,Kritik,True,False,INC-007,0
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,15.0,Kritik,True,True,INC-008,0
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,45.0,Kritik,True,True,INC-009,0
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,805.0,Yüksek,False,True,INC-010,0
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Kritik,True,True,INC-011,0
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,False,,,False,False,,1
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,80.0,Yüksek,True,False,INC-001,1
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,240.0,Orta,True,True,INC-002,1
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,35.0,Yüksek,True,True,INC-003,1
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,50.0,Yüksek,True,True,INC-004,1
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,False,,,False,False,,1
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,40.0,Yüksek,True,False,INC-005,1
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,55.0,Yüksek,True,True,INC-006,1
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,50.0,Orta,True,True,INC-007,1
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,2045.0,Orta,False,True,INC-008,1
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,25.0,Yüksek,True,True,INC-009,1
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,30.0,Kritik,True,True,INC-001,2
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,65.0,Kritik,True,False,INC-002,2
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,200.0,Yüksek,True,True,INC-003,2
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,2
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,10.0,Kritik,True,True,INC-005,2
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,25.0,Yüksek,True,True,INC-006,2
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,15.0,Kritik,True,False,INC-007,2
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,15.0,Kritik,True,True,INC-008,2
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,45.0,Kritik,True,True,INC-009,2
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,800.0,Yüksek,False,True,INC-010,2
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Kritik,True,True,INC-011,2
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,False,,,False,False,,3
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,80.0,Yüksek,True,False,INC-001,3
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,200.0,Orta,True,True,INC-002,3
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-003,3
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,30.0,Yüksek,True,True,INC-004,3
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,25.0,Yüksek,True,True,INC-005,3
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,35.0,Kritik,True,False,INC-006,3
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,30.0,Yüksek,True,True,INC-007,3
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,1345.0,Yüksek,True,True,INC-008,3
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",False,,,False,False,,3
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Yüksek,True,True,INC-009,3
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,40.0,Yüksek,True,True,INC-001,4
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,60.0,Kritik,True,False,INC-002,4
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,180.0,Yüksek,True,True,INC-003,4
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,4
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,15.0,Kritik,True,True,INC-005,4
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,25.0,Yüksek,True,True,INC-006,4
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,10.0,Kritik,True,False,INC-007,4
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-008,4
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,10.0,Kritik,True,True,INC-009,4
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,780.0,Kritik,False,True,INC-010,4
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Kritik,True,True,INC-011,4
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,25.0,Kritik,True,True,INC-001,5
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,50.0,Kritik,True,True,INC-002,5
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,180.0,Kritik,True,True,INC-003,5
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,5
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,10.0,Kritik,True,True,INC-005,5
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,20.0,Kritik,True,True,INC-006,5
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,5.0,Kritik,True,False,INC-007,5
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-008,5
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,10.0,Kritik,True,True,INC-009,5
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,990.0,Yüksek,False,True,INC-010,5
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,0.0,Kritik,True,True,INC-011,5
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,30.0,Yüksek,True,True,INC-001,6
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,65.0,Kritik,True,False,INC-002,6
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,185.0,Yüksek,True,True,INC-003,6
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,6
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,15.0,Kritik,True,True,INC-005,6
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,20.0,Kritik,True,True,INC-006,6
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,10.0,Kritik,True,False,INC-007,6
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-008,6
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,45.0,Yüksek,True,True,INC-009,6
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,1135.0,Yüksek,False,True,INC-010,6
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Kritik,True,True,INC-011,6
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,30.0,Kritik,True,True,INC-001,7
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,55.0,Kritik,True,False,INC-002,7
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,165.0,Kritik,True,True,INC-003,7
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,5.0,Kritik,True,True,INC-004,7
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,10.0,Kritik,True,True,INC-005,7
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,20.0,Kritik,True,True,INC-007,7
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,10.0,Kritik,True,False,INC-008,7
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-009,7
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,30.0,Kritik,True,True,INC-010,7
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,1110.0,Yüksek,False,True,INC-011,7
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,0.0,Kritik,True,True,INC-012,7
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,20.0,Kritik,True,True,INC-001,8
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,60.0,Kritik,True,False,INC-002,8
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,180.0,Kritik,True,True,INC-003,8
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,8
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,5.0,Kritik,True,True,INC-005,8
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,20.0,Kritik,True,True,INC-006,8
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,10.0,Kritik,True,False,INC-007,8
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-008,8
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,35.0,Kritik,True,True,INC-009,8
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,1005.0,Yüksek,False,True,INC-010,8
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,0.0,Kritik,True,True,INC-011,8
+S01,T0846,*,Ağ keşfi: tüm PLC'lere tarama,True,35.0,Yüksek,True,True,INC-001,9
+S02,T0836,PLC_BS1,Kaynak akımı kalibrasyonu %12 düşürüldü (gizli),True,70.0,Kritik,True,False,INC-002,9
+S03,T0856,PLC_PO1,Fırın sıcaklık sensörü -15 °C sahte gösterildi,True,165.0,Yüksek,True,True,INC-003,9
+S04,T0855,PLC_AS1,Konveyöre yetkisiz hız komutları,True,10.0,Kritik,True,True,INC-004,9
+S05,T0836,PLC_AS1,Sıkma torku parametresi %6 düşürüldü,True,10.0,Kritik,True,True,INC-005,9
+S06,T0843,PLC_BS1,Gece vardiyası dışında PLC'ye program indirme,True,25.0,Yüksek,True,True,INC-006,9
+S07,T0831,PLC_BS1,Değiştirilen mantık soğutma vanasını kapalı tutuyor,True,10.0,Kritik,True,False,INC-007,9
+S08,T0814,PLC_PO1,Boyahane PLC'sine paket seli (DoS),True,10.0,Kritik,True,True,INC-008,9
+S09,T0830,PLC_AS1,Montaj hattında araya girme + veri tekrarı,True,45.0,Kritik,True,True,INC-009,9
+S10,T0856,PLC_UT,"Hava basıncı sensöründe yavaş kayma (+0,45 bar)",True,820.0,Yüksek,False,True,INC-010,9
+S11,T0806,PLC_PO1,Fırın fanı çıkışı hızla aç/kapa yapıldı,True,5.0,Kritik,True,True,INC-011,9

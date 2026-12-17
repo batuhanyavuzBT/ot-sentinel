@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Yeniden üretilebilir büyük dosyalar:  python -m otsentinel run
+data/*.csv.gz
+outputs/model.joblib
+outputs/canli_olaylar.jsonl

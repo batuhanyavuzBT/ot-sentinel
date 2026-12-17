@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "senaryo_yakalanan": 11,
+  "senaryo_toplam": 11,
+  "ort_gecikme_s": 109.54545454545455,
+  "medyan_gecikme_s": 25.0,
+  "dogru_varlik": 10,
+  "dogru_teknik": 9,
+  "olay_sayisi": 11,
+  "yanlis_olay": 0,
+  "ortalama_kurali_yakalanan": 11,
+  "ortalama_kurali_yanlis_olay": 0,
+  "yanlis_olay_gun": 0.0,
+  "egitim_s": 34.953080892562866,
+  "oznitelik_sayisi": 137,
+  "degismez_sayisi": 20
+}

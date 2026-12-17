@@ -1,0 +1,14 @@
+model,precision,recall,f1,roc_auc,pr_auc,attacks_detected,n_attacks,mean_delay_s,false_alarms_per_day,oznitelik
+Z-Score (taban),1.0,0.1833,0.3099,0.676,0.3084,4,11,45.0,0.0,pencere+degismez
+Değişmez kalıntısı,0.9992,0.7694,0.8694,0.9277,0.834,8,11,168.75,0.205,pencere+degismez
+PCA,0.9951,0.4972,0.6631,0.8969,0.6519,8,11,67.5,1.6399,pencere+degismez
+Isolation Forest,0.0,0.0,0.0,0.8255,0.1222,0,11,,1.0249,pencere+degismez
+LOF,0.9623,0.1182,0.2106,0.9943,0.9328,4,11,70.0,1.0249,pencere+degismez
+Autoencoder,0.999,0.937,0.967,0.9933,0.973,11,11,91.8182,0.205,pencere+degismez
+Topluluk,1.0,0.9188,0.9577,0.9961,0.9775,11,11,109.5455,0.0,pencere+degismez
+Z-Score (taban),1.0,0.1833,0.3099,0.676,0.3084,4,11,45.0,0.0,pencere
+PCA,0.9759,0.15,0.26,0.7269,0.2368,5,11,27.0,0.8199,pencere
+Isolation Forest,0.0,0.0,0.0,0.7432,0.0891,0,11,,1.0249,pencere
+LOF,0.9393,0.0716,0.1331,0.6684,0.3649,3,11,48.3333,1.0249,pencere
+Autoencoder,0.9722,0.3451,0.5093,0.7174,0.4198,8,11,351.875,1.4349,pencere
+Topluluk,1.0,0.3414,0.509,0.7089,0.408,8,11,360.0,0.0,pencere
