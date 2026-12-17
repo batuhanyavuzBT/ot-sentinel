@@ -135,7 +135,10 @@ class Tez(FPDF):
         max_h = self.h - self.t_margin - self.b_margin - 3 * LH
         if h > max_h:
             w, h = w * max_h / h, max_h
-        if self.get_y() + h + 3 * LH > self.h - self.b_margin:
+        room = self.h - self.b_margin - self.get_y() - 3 * LH
+        if h > room >= 0.62 * h:                 # az küçülterek aynı sayfaya sığdır, boş sayfa bırakma
+            w, h = w * room / h, room
+        elif h > room:
             self.add_page()
         self.figs.append((f"{label} {caption}", self.get_page_label()))
         self.image(str(path), x=self.l_margin + (self.epw - w) / 2, w=w)
