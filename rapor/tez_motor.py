@@ -1,7 +1,7 @@
 """Tez formatında PDF üretim motoru (fpdf2).
 
-Biçim: A4, Times New Roman 12 pt, 1,5 satır aralığı, iki yana yaslı; kenar boşlukları
-sol 4 cm, üst 3 cm, sağ ve alt 2,5 cm; ön sayfalar Roma, ana metin Arap rakamlı.
+Biçim (bölüm rapor şablonu): A4, Arial 12 pt, 1,15 satır aralığı, iki yana yaslı; kenar boşlukları
+sol 3 cm, üst, sağ ve alt 2,5 cm; ön sayfalar Roma, ana metin Arap rakamlı.
 İçindekiler / şekiller / çizelgeler dizinleri çok geçişli derlemeyle otomatik doldurulur.
 """
 from __future__ import annotations
@@ -10,14 +10,15 @@ from pathlib import Path
 
 from fpdf import FPDF
 
-LH = 6.35                    # 12 pt × 1,5 satır aralığı (mm)
+LH = 5.0                     # 12 pt × ~1,15 satır aralığı (mm)
 FONT_SETS = [                # (normal, kalın, italik, kalın italik) — ilk bulunan kullanılır
-    ("/Applications/Microsoft Word.app/Contents/Resources/DFonts/", "times.ttf", "timesbd.ttf", "timesi.ttf", "timesbi.ttf"),
-    ("C:/Windows/Fonts/", "times.ttf", "timesbd.ttf", "timesi.ttf", "timesbi.ttf"),
-    ("/usr/share/fonts/truetype/liberation/", "LiberationSerif-Regular.ttf", "LiberationSerif-Bold.ttf",
-     "LiberationSerif-Italic.ttf", "LiberationSerif-BoldItalic.ttf"),
-    ("/usr/share/fonts/truetype/dejavu/", "DejaVuSerif.ttf", "DejaVuSerif-Bold.ttf",
-     "DejaVuSerif-Italic.ttf", "DejaVuSerif-BoldItalic.ttf"),
+    ("/System/Library/Fonts/Supplemental/", "Arial.ttf", "Arial Bold.ttf", "Arial Italic.ttf", "Arial Bold Italic.ttf"),
+    ("/Applications/Microsoft Word.app/Contents/Resources/DFonts/", "arial.ttf", "arialbd.ttf", "ariali.ttf", "arialbi.ttf"),
+    ("C:/Windows/Fonts/", "arial.ttf", "arialbd.ttf", "ariali.ttf", "arialbi.ttf"),
+    ("/usr/share/fonts/truetype/liberation/", "LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
+     "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf"),
+    ("/usr/share/fonts/truetype/dejavu/", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf",
+     "DejaVuSans-Oblique.ttf", "DejaVuSans-BoldOblique.ttf"),
 ]
 
 
@@ -26,10 +27,10 @@ class Tez(FPDF):
         super().__init__(format="A4")
         base = next((f for f in FONT_SETS if Path(f[0], f[1]).exists()), None)
         if base is None:
-            raise SystemExit("Times New Roman (ya da Liberation/DejaVu Serif) fontu bulunamadı.")
+            raise SystemExit("Arial (ya da Liberation/DejaVu Sans) fontu bulunamadı.")
         for style, name in zip(("", "B", "I", "BI"), base[1:]):
             self.add_font("T", style, base[0] + name)
-        self.set_margins(40, 30, 25)
+        self.set_margins(30, 25, 25)
         self.set_auto_page_break(True, 25)
         self.known = known or {"toc": [], "fig": [], "tab": []}   # önceki geçişten gelen dizinler
         self.toc, self.figs, self.tabs = [], [], []
@@ -59,8 +60,8 @@ class Tez(FPDF):
             self.add_page()
         if in_toc:
             self.toc.append((0, title, self.get_page_label()))
-        self.set_font("T", "B", 13)
-        self.cell(0, LH, title, align="C", new_x="LMARGIN", new_y="NEXT")
+        self.set_font("T", "B", 14)
+        self.cell(0, LH * 1.3, title, align="L", new_x="LMARGIN", new_y="NEXT")
         self.ln(LH)
         self.set_font("T", "", 12)
 
@@ -74,32 +75,32 @@ class Tez(FPDF):
             self.sec, self.sub, self.n_fig, self.n_tab, self.n_eq = 0, 0, 0, 0, 0
             title = f"{self.chapter}. {title}"
         self.toc.append((0, title, self.get_page_label()))
-        self.set_font("T", "B", 13)
-        self.multi_cell(0, LH, title, align="L", new_x="LMARGIN", new_y="NEXT")
-        self.ln(LH / 2)
+        self.set_font("T", "B", 14)
+        self.multi_cell(0, LH * 1.3, title, align="L", new_x="LMARGIN", new_y="NEXT")
+        self.ln(LH * 0.8)
         self.set_font("T", "", 12)
 
     def h2(self, title: str):
         self.sec += 1
         self.sub = 0
-        self._heading(1, f"{self.chapter}.{self.sec} {title}")
+        self._heading(1, f"{self.chapter}.{self.sec}. {title}")
 
     def h3(self, title: str):
         self.sub += 1
-        self._heading(2, f"{self.chapter}.{self.sec}.{self.sub} {title}")
+        self._heading(2, f"{self.chapter}.{self.sec}.{self.sub}. {title}")
 
     def _heading(self, level: int, title: str):
         if self.get_y() > self.h - self.b_margin - 4 * LH:
             self.add_page()
-        self.ln(LH / 2)
+        self.ln(LH * 0.9)
         self.toc.append((level, title, self.get_page_label()))
         self.set_font("T", "B", 12)
         self.multi_cell(0, LH, title, align="L", new_x="LMARGIN", new_y="NEXT")
-        self.ln(LH / 4)
+        self.ln(LH / 2)
         self.set_font("T", "", 12)
 
     # ------------------------------------------------------------ gövde metni
-    def p(self, text: str, align: str = "J", size: float = 12, after: float = LH / 2):
+    def p(self, text: str, align: str = "J", size: float = 12, after: float = LH * 0.7):
         self.set_font("T", "", size)
         self.multi_cell(0, LH * size / 12, " ".join(text.split()), align=align, markdown=True,
                         new_x="LMARGIN", new_y="NEXT")
@@ -139,13 +140,13 @@ class Tez(FPDF):
         self.figs.append((f"{label} {caption}", self.get_page_label()))
         self.image(str(path), x=self.l_margin + (self.epw - w) / 2, w=w)
         self.ln(2)
-        self.set_font("T", "", 11)
-        self.multi_cell(0, 5.5, f"**{label}** {caption}", align="C", markdown=True, new_x="LMARGIN", new_y="NEXT")
+        self.set_font("T", "", 10)
+        self.multi_cell(0, 4.6, f"**{label}** {caption}", align="C", markdown=True, new_x="LMARGIN", new_y="NEXT")
         self.ln(LH / 2)
         self.set_font("T", "", 12)
 
     def tablo(self, caption: str, headers: list[str], rows: list[list], widths: list[float],
-              aligns: list[str] | None = None, size: float = 9.5, note: str | None = None,
+              aligns: list[str] | None = None, size: float = 8.5, note: str | None = None,
               label: str | None = None):
         listed = label is None
         if listed:
@@ -157,8 +158,8 @@ class Tez(FPDF):
         if listed:
             self.tabs.append((f"{label} {caption}", self.get_page_label()))
         if label or caption:
-            self.set_font("T", "", 11)
-            self.multi_cell(0, 5.5, f"**{label}** {caption}" if label else caption, align="L", markdown=True,
+            self.set_font("T", "", 10)
+            self.multi_cell(0, 4.6, f"**{label}** {caption}" if label else caption, align="L", markdown=True,
                             new_x="LMARGIN", new_y="NEXT")
             self.ln(1)
         self.set_font("T", "", size)
@@ -174,27 +175,27 @@ class Tez(FPDF):
                     row.cell(str(c))
         if note:
             self.ln(1)
-            self.set_font("T", "I", 9.5)
-            self.multi_cell(0, 4.6, note, align="L", new_x="LMARGIN", new_y="NEXT")
+            self.set_font("T", "I", 8.5)
+            self.multi_cell(0, 4.2, note, align="L", new_x="LMARGIN", new_y="NEXT")
         self.ln(LH * 0.75)
         self.set_font("T", "", 12)
 
     # ------------------------------------------------------------ dizinler
     def index(self, title: str, entries: list, leveled: bool = False, in_toc: bool = True):
         self.front_title(title, in_toc=in_toc)
-        self.set_font("T", "", 11.5)
+        self.set_font("T", "", 11)
         self.cell(0, LH, "Sayfa", align="R", new_x="LMARGIN", new_y="NEXT")
         for e in entries:
             level, text, page = e if leveled else (0, *e)
             indent = 6 * level
-            self.set_font("T", "B" if (leveled and level == 0) else "", 11.5)
+            self.set_font("T", "B" if (leveled and level == 0) else "", 11)
             avail = self.epw - indent - 12
             while self.get_string_width(text) > avail - 4:        # tek satıra sığdır
                 text = text[:-2].rstrip() + "…"
             dots = "." * max(3, int((avail - self.get_string_width(text) - 2) / self.get_string_width(".")))
             self.set_x(self.l_margin + indent)
-            self.cell(avail, LH * 0.92, f"{text} {dots}")
-            self.cell(12, LH * 0.92, page, align="R", new_x="LMARGIN", new_y="NEXT")
+            self.cell(avail, LH * 1.15, f"{text} {dots}")
+            self.cell(12, LH * 1.15, page, align="R", new_x="LMARGIN", new_y="NEXT")
         self.set_font("T", "", 12)
 
 

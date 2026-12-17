@@ -115,25 +115,24 @@ def sema_tesis(path):
 
 # ------------------------------------------------------------------ içerik
 def kapak(pdf: Tez):
+    """Bölüm rapor şablonundaki kapak düzeni."""
     pdf.add_page()
+    pdf.ln(8)
     pdf.set_font("T", "B", 14)
-    pdf.ln(6)
-    for line in [x for x in ["T.C.", B["universite"], B["fakulte"], B["bolum"]] if not x.startswith("[")]:
-        pdf.cell(0, 8, line, align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(38)
-    pdf.set_font("T", "B", 15)
-    pdf.multi_cell(0, 8.5, B["baslik"], align="C", new_x="LMARGIN", new_y="NEXT")
+    for line in ["T.C.", B["universite"], B["fakulte"], B["bolum"]]:
+        pdf.cell(0, 8.5, line, align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(26)
+    pdf.set_font("T", "B", 17)
+    pdf.multi_cell(0, 9.5, B["baslik"], align="C", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(22)
     pdf.set_font("T", "B", 13)
     pdf.cell(0, 8, B["ders"], align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(0, 8, B["rapor_turu"], align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(22)
-    pdf.set_font("T", "", 13)
-    for line in [B["ogrenci"], B["numara"]] + ([] if B["danisman"].startswith("[") else ["", f"Dersin Öğretim Üyesi: {B['danisman']}"]):
+    pdf.ln(24)
+    pdf.set_font("T", "", 12)
+    for line in [f"Dersi Veren: {B['danisman']}", f"Hazırlayan: {B['ogrenci']}", f"NO: {B['numara']}"]:
         pdf.cell(0, 8, line, align="C", new_x="LMARGIN", new_y="NEXT")
-    pdf.set_y(-52)
-    pdf.set_font("T", "B", 13)
-    pdf.cell(0, 8, B["sehir"], align="C", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_y(-48)
+    pdf.set_font("T", "B", 12)
     pdf.cell(0, 8, B["tarih"], align="C", new_x="LMARGIN", new_y="NEXT")
 
 
@@ -252,13 +251,16 @@ def bolum_giris(pdf: Tez):
         "senaryolu, tohumla yeniden üretilebilir bir simülatör ve değerlendirme düzeni sunulmuştur.",
     ])
     pdf.h2("Raporun Düzeni")
-    pdf.p("""İkinci bölümde OT güvenliği ve anomali tespiti literatürü özetlenmiştir. Üçüncü bölümde simüle edilen
-    tesis, veri seti, saldırı senaryoları ve önerilen yöntem ayrıntılı olarak açıklanmıştır. Dördüncü bölümde deneysel
-    bulgular sunulmuş, beşinci bölümde sonuçlar tartışılarak sınırlılıklar ve gelecek çalışmalar belirtilmiştir.""")
+    pdf.p("""İkinci bölümde OT güvenliği ve anomali tespitiyle ilgili temel kavramlar, literatür ve kullanılan
+    teknolojiler açıklanmıştır. Üçüncü bölümde sistemden beklenen gereksinimler ve bunlara karşılık alınan tasarım
+    kararları verilmiştir. Dördüncü bölümde sistem mimarisi, simüle edilen tesis, veri seti ve saldırı senaryoları;
+    beşinci bölümde öznitelik çıkarımı, proses değişmezi madenciliği, dedektörler ve olay yönetimi anlatılmıştır.
+    Altıncı bölümde test ve değerlendirme sonuçları sunulmuş, yedinci bölümde sonuçlar tartışılarak sınırlılıklar ve
+    sisteme eklenebilecekler belirtilmiştir.""")
 
 
 def bolum_literatur(pdf: Tez):
-    pdf.h1("LİTERATÜR BİLGİLERİ")
+    pdf.h1("TEMEL KAVRAMLAR")
     pdf.h2("OT Mimarisi ve Güvenlik Çerçeveleri")
     pdf.p("""Endüstriyel tesislerin ağ mimarisi genellikle Purdue referans modeliyle tanımlanır (Williams 1994).
     Modelde sıfırıncı seviye fiziksel süreci (sensörler, aktüatörler), birinci seviye temel kontrolü (PLC ve robot
@@ -308,18 +310,80 @@ def bolum_literatur(pdf: Tez):
     çalışma, otomotiv üretimine özgü çok modlu bir süreçte bu üç boşluğu birlikte hedeflemektedir.""")
 
 
+    pdf.h2("Kullanılan Teknolojiler")
+    pdf.p("""Sistem tümüyle açık kaynak araçlarla geliştirilmiştir. Kullanılan teknolojiler ve sistemdeki görevleri
+    aşağıda verilmiştir.""")
+    pdf.bullets([
+        "**Python (3.11 ve üzeri):** Sistemin tamamının yazıldığı dildir. Veri bilimi kütüphanelerinin olgunluğu ve "
+        "kodun okunabilirliği nedeniyle seçilmiştir.",
+        "**NumPy ve pandas:** Zaman serisi verisinin tutulması, kayan pencere istatistikleri ve tablo işlemleri için "
+        "kullanılmıştır. Veri CSV biçiminde saklanır ve pandas veri çerçevesi olarak işlenir.",
+        "**scikit-learn (Pedregosa vd. 2011):** Lasso regresyonu, temel bileşenler analizi, Isolation Forest, yerel "
+        "aykırılık faktörü ve çok katmanlı algılayıcı (otokodlayıcı) bu kütüphaneden alınmıştır.",
+        "**SciPy:** Sayısal yardımcı işlevler için kullanılmıştır.",
+        "**Matplotlib:** Rapordaki şekillerin ve HTML panodaki grafiklerin üretiminde kullanılmıştır.",
+        "**joblib:** Eğitilmiş modelin diske kaydedilip canlı izleme ve skorlama sırasında geri yüklenmesini sağlar.",
+        "**Python standart kütüphanesi (http.server, threading, json):** Canlı izleme sunucusu ek bir web çatısı "
+        "kullanılmadan bu modüllerle yazılmıştır; ekran tarafı düz HTML, CSS ve JavaScript'tir.",
+        "**pytest ve GitHub Actions:** Birim testleri pytest ile yazılmıştır; testler kod deposuna her gönderimde "
+        "GitHub Actions üzerinde iki Python sürümüyle otomatik çalışır.",
+        "**fpdf2:** Bu rapor, sonuç dosyalarından fpdf2 kütüphanesiyle otomatik olarak üretilmektedir; böylece "
+        "metindeki sayılar ile deney çıktıları arasında tutarsızlık oluşmaz.",
+        "**Git ve GitHub:** Sürüm denetimi ve kodun paylaşımı için kullanılmıştır.",
+    ])
+
+
 def bolum_yontem(pdf: Tez):
-    pdf.h1("MATERYAL ve METOT")
+    pdf.h1("GEREKSİNİMLER VE TASARIM KARARLARI")
+    pdf.p("""Bu bölümde sistemden beklenenler ve bu beklentilere karşılık alınan tasarım kararları özetlenmiştir.""")
+    pdf.h2("İşlevsel Gereksinimler")
+    pdf.bullets([
+        "Sistem yalnızca normal çalışma verisiyle eğitilebilmeli, saldırı örneğine ihtiyaç duymamalıdır.",
+        "Proses ölçümleri ile ağ sayaçlarını birlikte değerlendirmeli; değerleri normal aralıkta kalan gizli "
+        "manipülasyonları da yakalayabilmelidir.",
+        "Art arda gelen alarmları tek bir olayda birleştirmeli; her olay için etkilenen varlığı, kök neden "
+        "sinyallerini, önem derecesini ve aday saldırı tekniğini raporlamalıdır.",
+        "Hem kayıtlı veriyi toplu olarak hem de akan veriyi satır satır skorlayabilmeli, sonuçları bir ekranda "
+        "gösterebilmeli ve olayları başka sistemlere aktarılabilir biçimde (JSON) yazabilmelidir.",
+    ])
+    pdf.h2("İşlevsel Olmayan Gereksinimler")
+    pdf.bullets([
+        "**Düşük yanlış alarm:** Operatörün alarmlara güvenini korumak için yanlış olay sayısı haftada birin altında "
+        "kalmalıdır.",
+        "**Hızlı tespit:** Belirgin saldırılar bir dakika içinde fark edilmelidir.",
+        "**Açıklanabilirlik:** Her alarm, hangi sinyalin beklenen davranıştan saptığını gösterebilmelidir.",
+        "**Pasiflik:** Sistem kontrol ağına yazmamalı, yalnızca dinlemelidir; üretimi etkileme riski olmamalıdır.",
+        "**Yeniden üretilebilirlik:** Tüm deneyler rastgele tohumla tekrarlanabilmeli, rapordaki sayılar koddan "
+        "üretilmelidir.",
+        "**Hafiflik:** Eğitim ve skorlama sıradan bir dizüstü bilgisayarda, ekran kartı gerektirmeden çalışmalıdır.",
+    ])
+    pdf.h2("Tasarım Kararları")
+    pdf.bullets([
+        "**Denetimsiz öğrenme.** Gerçek tesislerde etiketli saldırı verisi bulunmadığı için tek sınıflı yaklaşım "
+        "seçilmiş, eşikler de etiket kullanılmadan ayrılmış doğrulama günlerinden belirlenmiştir.",
+        "**Proses değişmezleri.** Çok kipli üretim verisinde genel amaçlı dedektörler tek başına yetersiz kaldığı için "
+        "sinyaller arasındaki fiziksel ilişkiler açıkça modellenmiş ve kalıntıları özniteliğe dönüştürülmüştür.",
+        "**Topoloji kısıtı.** Bir sinyal yalnızca aynı varlıktaki ve fiziksel olarak bağlı varlıklardaki sinyallerle "
+        "açıklanır. Bu karar hem sahte ilişkileri engeller hem de alarmın kök nedenini doğrudan verir.",
+        "**Topluluk.** Tek bir dedektörün yanlış alarmlarını bastırmak için dört dedektörün skoru birleştirilmiştir.",
+        "**Derin öğrenme yerine klasik yöntemler.** Hafiflik ve açıklanabilirlik gereksinimleri nedeniyle küçük bir "
+        "otokodlayıcı dışında derin model kullanılmamıştır.",
+        "**Simülasyon verisi.** Bir otomotiv tesisinden gerçek veri ve saldırı kaydı elde edilemediği için tesis ve "
+        "saldırılar simüle edilmiştir; bu kararın sonuçları Sınırlılıklar başlığında tartışılmıştır.",
+        "**Modüler yapı.** Simülatör, öznitelik üretimi, dedektörler, olay katmanı ve arayüz ayrı modüllerdir; gerçek "
+        "bir tesise uyarlama yalnızca varlık ve etiket envanterinin değiştirilmesini gerektirir.",
+    ])
+    pdf.h1("SİSTEM MİMARİSİ")
     pdf.p("""Çalışma, veri madenciliği projeleri için yaygın süreç modeli olan CRISP-DM'in (Wirth ve Hipp 2000)
     adımlarına göre yürütülmüştür: iş probleminin anlaşılması (Bölüm 1), verinin anlaşılması ve hazırlanması
-    (Bölüm 3.1–3.4), modelleme (Bölüm 3.5–3.7), değerlendirme (Bölüm 3.8 ve Bölüm 4) ve yaygınlaştırma (komut satırı
-    aracı, kayıtlı model ve HTML pano). Sistemin genel mimarisi Şekil 3.1'de verilmiştir. Yazılım Python dilinde,
+    (Bölüm 4 ve Bölüm 5.1), modelleme (Bölüm 5.2–5.4), değerlendirme (Bölüm 5.5 ve Bölüm 6) ve yaygınlaştırma (komut
+    satırı aracı, kayıtlı model, HTML pano ve canlı izleme ekranı). Sistemin genel mimarisi Şekil 4.1'de verilmiştir. Yazılım Python dilinde,
     scikit-learn kütüphanesi (Pedregosa vd. 2011) kullanılarak geliştirilmiştir.""")
     pdf.fig(RAP / "sema_mimari.png", "OT Sentinel sisteminin veri akışı ve bileşenleri.")
     pdf.h2("Simüle Edilen Tesis ve Varlık Envanteri")
     pdf.p("""Saldırı etiketli açık bir otomotiv OT veri seti bulunmadığından ve gerçek bir fabrikada saldırı denemesi
     yapılamayacağından, tesis fiziksel denklemlere dayalı bir simülatörle modellenmiştir. Simülatör dört varlığı
-    kapsar (Şekil 3.2, Çizelge 3.1):""")
+    kapsar (Şekil 4.2, Çizelge 4.1):""")
     pdf.bullets([
         "**Gövde atölyesi – punta kaynak hücresi:** Kaynak akımı araç varyantına ve elektrot aşınmasına göre ayarlanır "
         "(aşınma kompanzasyonu). Elektrot ucu sıcaklığı, akımın karesiyle orantılı ısınma ve soğutma suyu debisiyle orantılı "
@@ -344,7 +408,7 @@ def bolum_yontem(pdf: Tez):
     n_net = len(tags_of("net_count")) + len(tags_of("net_gauge"))
     pdf.p(f"""Veri 5 saniyelik örnekleme periyoduyla üretilmiştir. Her tohum için 7 günlük (120.960 satır) saldırısız
     eğitim verisi ve 5 günlük (86.400 satır) saldırı içeren test verisi oluşturulur. Veri {n_an} analog ve {n_bi} ikili
-    proses etiketi ile üç PLC'nin her biri için yedişer olmak üzere {n_net} ağ sayacından oluşur (Çizelge 3.2). Ağ
+    proses etiketi ile üç PLC'nin her biri için yedişer olmak üzere {n_net} ağ sayacından oluşur (Çizelge 4.2). Ağ
     sayaçları, kontrol ağını pasif dinleyen bir sensörün 5 saniyelik pencerelerde ürettiği özetlerdir: paket sayısı,
     okuma ve yazma isteği sayıları, hata yanıtları, program indirme olayları, farklı kaynak adresi sayısı ve yanıt
     gecikmesi. Normal trafikte SCADA yoklaması, varyant değişimlerindeki reçete yazmaları ve bakım penceresinde
@@ -358,16 +422,18 @@ def bolum_yontem(pdf: Tez):
     ], [34, 12, 84], ["L", "C", "L"])
     pdf.h2("Saldırı Senaryoları")
     pdf.p(f"""Test verisine, her biri bir MITRE ATT&CK for ICS tekniğine karşılık gelen {N_SC} saldırı senaryosu
-    yerleştirilmiştir (Çizelge 3.3). Senaryolar bilinçli olarak farklı zorluk düzeylerinde seçilmiştir: ağ keşfi ve
+    yerleştirilmiştir (Çizelge 4.3). Senaryolar bilinçli olarak farklı zorluk düzeylerinde seçilmiştir: ağ keşfi ve
     paket seli yalnızca ağ verisinde iz bırakır; kaynak kalibrasyonu ve hava basıncı kayması gibi gizli saldırılarda
     raporlanan değerler nominal görünür ve ağda neredeyse hiç iz yoktur. Saldırı başlangıç zamanları her tohumda
     ±10 dakika rastgele kaydırılmıştır.""")
     pdf.tablo("Saldırı senaryoları ve MITRE ATT&CK for ICS eşlemesi.", ["No", "Teknik", "Hedef", "Senaryo", "Süre"],
               [[s.sid, f"{s.technique} {TECHNIQUES[s.technique]}", s.asset.replace("*", "Tümü"), s.title,
                 f"{s.duration_s // 60} dk"] for s in SC], [9, 36, 15, 60, 10], size=8.5)
+    pdf.h1("YÖNTEMLER")
+    pdf.p("""Bu bölümde ham veriden alarm kararına kadar uygulanan veri madenciliği adımları sırasıyla açıklanmıştır.""")
     pdf.h2("Veri Hazırlama ve Öznitelik Çıkarımı")
     pdf.p(f"""Ham etiketlerden, yalnızca geçmiş değerleri kullanan (nedensel) kayan pencere öznitelikleri üretilir
-    (Çizelge 3.4). Pencere uzunluğu {CFG.window * 5} saniyedir. Analog etiketler için ham değer, pencere ortalaması,
+    (Çizelge 5.1). Pencere uzunluğu {CFG.window * 5} saniyedir. Analog etiketler için ham değer, pencere ortalaması,
     kısa dönem fark ve yüksek frekans gürültü düzeyi hesaplanır. Gürültü düzeyi özniteliği, ardışık farkların pencere
     içindeki standart sapmasının logaritmasıdır; dondurulmuş ya da yeniden oynatılan bir sinyalde doğal sensör
     gürültüsü kaybolduğu için bu öznitelik çöker. Ağ sayaçları pencere içinde toplanıp logaritmik dönüştürülür.
@@ -380,7 +446,7 @@ def bolum_yontem(pdf: Tez):
         ["|d", "Analog", "30 sn önceki değere göre fark", "Ani değişimler, salınım"],
         ["|hf", "Analog", "Ardışık farkların log standart sapması", "Donmuş / tekrarlanan sinyal"],
         ["|sum", "Ağ sayacı", "60 sn toplamının log(1+x) dönüşümü", "Trafik hacmi ve türündeki sapma"],
-        ["|inv", "Analog", "Proses değişmezi kalıntısı (Bölüm 3.5)", "Fiziksel tutarsızlık, gizli saldırı"],
+        ["|inv", "Analog", "Proses değişmezi kalıntısı (Bölüm 5.2)", "Fiziksel tutarsızlık, gizli saldırı"],
     ], [12, 30, 48, 40])
     pdf.h2("Proses Değişmezi Madenciliği")
     pdf.p("""Bir proses değişmezi, sistem normal çalıştığı sürece etiketler arasında geçerli kalan ilişkidir: elektrot
@@ -390,7 +456,7 @@ def bolum_yontem(pdf: Tez):
     çıkarılmıştır.""")
     pdf.p("""Her analog etiket y için, diğer etiketlerin 60 saniyelik ortalamalarından ve eğimlerinden oluşan x
     vektörüyle bir Lasso regresyon modeli kurulur:""")
-    pdf.eq("ŷ = β₀ + Σ βⱼ xⱼ ,      min  ||y – ŷ||² / 2n + α Σ |βⱼ|")
+    pdf.eq("ŷ = b0 + Σ bj·xj ,      min  ||y – ŷ||² / 2n + α Σ |bj|")
     pdf.p(f"""Burada α düzenlileştirme katsayısıdır (α = {tr(CFG.lasso_alpha)}; değişkenler standartlaştırılmıştır).
     Yöntemin dört tasarım kararı vardır:""")
     pdf.bullets([
@@ -413,7 +479,7 @@ def bolum_yontem(pdf: Tez):
     pdf.p("""Elde edilen r değerleri, |inv ekiyle diğer özniteliklere eklenir. Kalıntının hangi etikete ait olduğu
     bilindiğinden, bir alarmın kök nedeni doğrudan ilgili varlığa bağlanabilir.""")
     pdf.h2("Anomali Dedektörleri ve Topluluk")
-    pdf.p("""Altı dedektör karşılaştırılmıştır (Çizelge 3.5). Hepsi yalnızca normal veriyle eğitilir ve her zaman adımı
+    pdf.p("""Altı dedektör karşılaştırılmıştır (Çizelge 5.2). Hepsi yalnızca normal veriyle eğitilir ve her zaman adımı
     için bir anomali skoru üretir. Z-skor dedektörü, sahada yaygın olan sabit limit alarmlarını temsil eden taban
     çizgisidir. Değişmez kalıntısı dedektörü yalnızca |inv özniteliklerine bakan basit bir fiziksel tutarlılık
     ölçütüdür. Hesap yükünü sınırlamak için LOF 20.000, otokodlayıcı 60.000 rastgele eğitim satırıyla eğitilmiştir.""")
@@ -429,9 +495,9 @@ def bolum_yontem(pdf: Tez):
     belirlenir: eğitim haftasının iki günü (perşembe ve cuma) modellere gösterilmez ve eşik, bu doğrulama günlerindeki
     yumuşatılmış skorların yüzde {tr(100 * CFG.quantile, 2)}'lik dilimi olarak alınır. Topluluk skoru; değişmez
     kalıntısı, PCA, LOF ve otokodlayıcı skorlarının ortak ölçeğe getirilip birleştirilmesiyle hesaplanır:""")
-    pdf.eq("zₘ = ( sₘ – medₘ ) / ( eşikₘ – medₘ )")
-    pdf.eq("s_topluluk = ( maks(zₘ) + ortalama(zₘ) ) / 2")
-    pdf.p(f"""Burada medₘ ve eşikₘ, m'inci dedektörün doğrulama verisindeki medyanı ve eşiğidir. Böylece her dedektör
+    pdf.eq("z(m) = ( s(m) – med(m) ) / ( eşik(m) – med(m) )")
+    pdf.eq("s(topluluk) = ( maks z(m) + ortalama z(m) ) / 2")
+    pdf.p(f"""Burada s(m), med(m) ve eşik(m), m'inci dedektörün skoru ile bu skorun doğrulama verisindeki medyanı ve eşiğidir. Böylece her dedektör
     için 0 tipik normal davranışı, 1 kendi alarm sınırını ifade eder. Yalnızca ortalama alındığında tek bir dedektörün
     gördüğü saldırı diğerlerinin düşük skorlarıyla sönümlenebilir; yalnızca en büyük değer alındığında ise tek bir
     dedektörün hatası doğrudan alarma dönüşür. Kullanılan kural bu ikisinin ortasıdır. Üretim alarmı topluluk skorundan üretilir ve
@@ -464,10 +530,10 @@ def bolum_yontem(pdf: Tez):
 
 
 def bolum_bulgular(pdf: Tez):
-    pdf.h1("BULGULAR")
+    pdf.h1("TEST VE DEĞERLENDİRME")
     pdf.h2("Madenlenen Proses Değişmezleri")
     sel = inv[inv["secildi"]]
-    pdf.p(f"""Madenleme adımı {len(inv)} analog etiketin {N_INV} tanesi için değişmez üretmiştir (Çizelge 4.1). Bulunan
+    pdf.p(f"""Madenleme adımı {len(inv)} analog etiketin {N_INV} tanesi için değişmez üretmiştir (Çizelge 6.1). Bulunan
     ilişkiler sürecin fiziğiyle örtüşmektedir: elektrot kuvveti hava basıncıyla, sıkma açısı torkla, tork ayar değeri
     araç varyantıyla, kaynak akımı ayar değeri varyant ve elektrot aşınmasıyla açıklanmıştır. Açıklayıcı sütunu boş
     olan etiketler (örneğin fan devri) ilgili modda sabit bir değer etrafında dalgalanmaktadır; bu durumda değişmez,
@@ -479,7 +545,7 @@ def bolum_bulgular(pdf: Tez):
                for r in sel.itertuples()], [34, 12, 84], ["L", "R", "L"], size=8.5)
     pdf.h2("Dedektörlerin Karşılaştırılması")
     best = bench["f1_mean"].idxmax()
-    pdf.p(f"""Çizelge 4.2 ve Şekil 4.1, {N_SEED} tohum üzerinden dedektörlerin ortalama başarımını vermektedir. Topluluk
+    pdf.p(f"""Çizelge 6.2 ve Şekil 6.1, {N_SEED} tohum üzerinden dedektörlerin ortalama başarımını vermektedir. Topluluk
     modeli ortalama {tr(ens['f1_mean'])} F1 skoru ve {tr(ens['pr_auc_mean'])} PR-AUC ile {N_SC} senaryonun ortalama
     {tr(ens['attacks_detected_mean'], 1)} tanesini yakalamış, günde ortalama {tr(ens['false_alarms_per_day_mean'], 1)} yanlış
     alarm üretmiştir. Tekil dedektörler içinde otokodlayıcı en yüksek senaryo kapsamına ulaşmış
@@ -500,7 +566,7 @@ def bolum_bulgular(pdf: Tez):
             for m, r in bench.iterrows()]
     pdf.tablo(f"Dedektörlerin {N_SEED} tohum üzerinden başarımı (ortalama ± standart sapma).",
               ["Dedektör", "Kesinlik", "Duyarlılık", "F1", "ROC-AUC", "PR-AUC", "Senaryo", "Gecikme (sn)", "YA/gün"],
-              rows, [27, 19, 19, 19, 12, 12, 13, 13, 11], ["L"] + ["R"] * 8, size=8.2,
+              rows, [26, 18, 18, 18, 15, 13, 14, 15, 13], ["L"] + ["R"] * 8, size=8,
               note="Gecikme: yakalanan senaryolarda ortalama tespit gecikmesi. YA/gün: günlük yanlış alarm bloğu sayısı.")
     pdf.fig(OUT / "fig7_kiyaslama.png", f"Dedektörlerin {N_SEED} tohumdaki ortalama başarımı; çubuk uçlarındaki çizgiler standart sapmadır.")
     pdf.fig(OUT / "fig3_roc_pr.png", "Tohum 0 için ROC ve kesinlik–duyarlılık eğrileri.")
@@ -508,12 +574,12 @@ def bolum_bulgular(pdf: Tez):
     easy = per_sc[per_sc["n"] == N_SEED]
     miss_txt = "; ".join(f"{sid} ({next(s.title for s in SC if s.sid == sid).split(':')[0].split('(')[0].strip()}) {int(r.n)}/{N_SEED}"
                          for sid, r in MISSED.iterrows())
-    pdf.p(f"""Çizelge 4.3, topluluk modelinin ürettiği olayların senaryo bazındaki dökümünü vermektedir. {len(easy)} senaryo
+    pdf.p(f"""Çizelge 6.3, topluluk modelinin ürettiği olayların senaryo bazındaki dökümünü vermektedir. {len(easy)} senaryo
     {N_SEED} tohumun tamamında yakalanmıştır. Yetkisiz komut, soğutma vanası manipülasyonu, paket seli ve çıkışın zorlanması
     gibi süreçte ya da ağda belirgin iz bırakan saldırılar yarım dakika içinde tespit edilmiştir. Sensör kayması
     türündeki yavaş saldırılarda gecikme doğal olarak daha uzundur; çünkü sapma dakikalar içinde büyümektedir."""
           + (f""" Her tohumda yakalanamayan senaryolar şunlardır: {miss_txt}. Kaçakların tümü 1 ve 3 numaralı tohumlardadır.
-          Bu senaryoların ortak özelliği, yalnızca birkaç öznitelikte iz bırakmalarıdır. Şekil 4.3'te görüldüğü gibi
+          Bu senaryoların ortak özelliği, yalnızca birkaç öznitelikte iz bırakmalarıdır. Şekil 6.3'te görüldüğü gibi
           tohum 0'da ağ keşfini topluluk üyelerinden yalnızca otokodlayıcı yakalamıştır; böyle durumlarda topluluk tek
           bir üyenin skoruna bağlı kalmakta ve o üyenin eğitimindeki değişkenlik doğrudan sonuca yansımaktadır.""" if len(MISSED) else ""))
     pdf.tablo(f"Senaryo bazında tespit sonuçları (topluluk modeli, {N_SEED} tohum).",
@@ -526,7 +592,7 @@ def bolum_bulgular(pdf: Tez):
     pdf.fig(OUT / "fig2_anomali_skorlari.png", "Tohum 0 test haftasında dedektör skorlarının eşiğe oranı; kırmızı bantlar saldırı aralıklarıdır.")
     pdf.h2("Olay Katmanının Başarımı")
     pdf.p(f"""Olay katmanı {N_SEED} tohumda toplam {TEST_DAYS} günlük test verisi üzerinde {int(olay['olay_sayisi'].sum())}
-    olay üretmiştir; bunların {FALSE_INC} tanesi yanlış olaydır (Çizelge 4.4). Yakalanan {HIT} saldırının
+    olay üretmiştir; bunların {FALSE_INC} tanesi yanlış olaydır (Çizelge 6.4). Yakalanan {HIT} saldırının
     {ASSET_OK} tanesinde olay doğru varlığa atfedilmiş, {TECH_OK} tanesinde önerilen aday teknikler gerçek tekniği
     içermiştir. Varlık atfındaki tek sistematik hata hava basıncı sensörü kaymasıdır: sistem bu saldırıyı, etkisinin
     gözlendiği kaynak hücresine (elektrot kuvveti kalıntısı) atfetmektedir. Hava basıncı kendi başına bir değişmezle
@@ -546,7 +612,7 @@ def bolum_bulgular(pdf: Tez):
               + [["Toplam", f"{HIT}/{TOT}", tr(MED_DELAY, 0), FALSE_INC, ASSET_OK, TECH_OK]],
               [16, 26, 28, 20, 20, 20], ["C"] * 6)
     pdf.h2("Ablasyon: Proses Değişmezlerinin Katkısı")
-    pdf.p(f"""Şekil 4.5, tohum 0 verisinde proses değişmezi öznitelikleri çıkarıldığında ne olduğunu göstermektedir.
+    pdf.p(f"""Şekil 6.5, tohum 0 verisinde proses değişmezi öznitelikleri çıkarıldığında ne olduğunu göstermektedir.
     Değişmezler olmadan topluluk {int(a_raw.loc['Topluluk', 'attacks_detected'])} senaryoyu yakalayıp
     {tr(a_raw.loc['Topluluk', 'f1'])} F1 skoruna ulaşırken, değişmezlerle {int(a_inv.loc['Topluluk', 'attacks_detected'])}
     senaryoyu yakalayıp {tr(a_inv.loc['Topluluk', 'f1'])} F1 skoruna çıkmaktadır. Otokodlayıcıda F1
@@ -559,7 +625,7 @@ def bolum_bulgular(pdf: Tez):
     pdf.h2("Vaka İncelemesi: Gizli Kaynak Kalibrasyonu Saldırısı")
     pdf.p(f"""S02 senaryosunda saldırgan, kaynak kontrolcüsünün kalibrasyonunu değiştirerek gerçek kaynak akımını yüzde
     12 düşürmekte, raporlanan akım ise nominal görünmeye devam etmektedir. Sonuç, dayanımı düşük punta kaynaklarıdır.
-    Şekil 4.6'nın üst panelinde görüldüğü gibi saldırı sırasında elektrot ucu sıcaklığı yaklaşık 7 °C düşmekte, fakat
+    Şekil 6.6'nın üst panelinde görüldüğü gibi saldırı sırasında elektrot ucu sıcaklığı yaklaşık 7 °C düşmekte, fakat
     normal üretimde gözlenen aralığın içinde kalmaktadır; bu nedenle hiçbir limit alarmı tetiklenmez. Alt panelde ise
     uç sıcaklığını akım ayar değeri ve soğutma suyu sıcaklığından tahmin eden değişmezin kalıntısı bir dakika içinde
     kırpma sınırına (–30σ) ulaşmaktadır. Sistem bu olayı {int(per_sc.loc['S02', 'varlik'])}/{N_SEED} tohumda doğru varlığa, kaynak hücresi PLC'sine atfetmiştir. Aday teknik olarak ise
@@ -569,8 +635,18 @@ def bolum_bulgular(pdf: Tez):
     pdf.fig(OUT / "fig1_proses_sinyalleri.png", "Tohum 0 test haftasında seçili proses ve ağ sinyalleri.")
 
 
+def yazilim_testleri(pdf: Tez):
+    pdf.h2("Yazılım Testleri")
+    pdf.p("""Yazılımın doğruluğu on birim testiyle denetlenmektedir. Testler şunları kapsar: simülatörün aynı tohumla
+    aynı veriyi üretmesi, saldırı etiketlerinin senaryo aralıklarıyla örtüşmesi, proses değişmezlerinin fiziksel
+    olarak beklenen ilişkileri bulması, gizli kalibrasyon saldırısında raporlanan akımın nominal kalması, özniteliklerin
+    gelecekteki veriyi kullanmaması, olay katmanının alarmları doğru varlığa ve tekniğe bağlaması ve canlı (akış) kipinde üretilen skorların
+    toplu skorlamayla birebir aynı olması. Testler her kod gönderiminde GitHub Actions üzerinde Python 3.11 ve 3.13
+    ile otomatik çalışmakta ve geçmektedir.""")
+
+
 def bolum_sonuc(pdf: Tez):
-    pdf.h1("TARTIŞMA ve SONUÇ")
+    pdf.h1("SONUÇ VE EKLENEBİLİRLER")
     pdf.p(f"""Bu çalışmada, bir otomotiv fabrikasının OT ortamı için yalnızca normal çalışma verisinden öğrenen bir
     anomali tespit sistemi geliştirilmiş ve on bir saldırı senaryosu üzerinde değerlendirilmiştir. Sistem, geliştirme
     sürecinde kullanılmayan {N_SEED} tohumda {TOT} saldırının {HIT} tanesini yakalamış ve {TEST_DAYS} günlük test
@@ -604,7 +680,7 @@ def bolum_sonuc(pdf: Tez):
         "**Saldırgan sistemi bilmiyor varsayılmıştır.** Değişmezleri bilen ve birden çok sensörü tutarlı biçimde "
         "sahteleyen bir saldırgan kalıntı tabanlı tespiti atlatabilir.",
     ])
-    pdf.h2("Gelecek Çalışmalar")
+    pdf.h2("Eklenebilirler")
     pdf.p("""Yöntemin HAI ve SWaT gibi gerçek test düzeneği verilerinde sınanması ilk adımdır; sistem etiket sözlüğü
     ve varlık envanteri üzerinden tanımlandığı için bu uyarlama yalnızca meta verinin değiştirilmesini gerektirir.
     Değişmez modellerinin gecikmeli girdilerle (ARX) genişletilmesi, eşiğin uç değer kuramıyla daha kararlı
@@ -714,7 +790,7 @@ def build(pdf: Tez):
     kapak(pdf)
     on_sayfalar(pdf)
     pdf.start_body()
-    for f in (bolum_giris, bolum_literatur, bolum_yontem, bolum_bulgular, bolum_sonuc, son_sayfalar):
+    for f in (bolum_giris, bolum_literatur, bolum_yontem, bolum_bulgular, yazilim_testleri, bolum_sonuc, son_sayfalar):
         f(pdf)
 
 
