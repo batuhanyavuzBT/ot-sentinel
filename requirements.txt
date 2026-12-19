@@ -4,5 +4,4 @@ scipy>=1.11
 scikit-learn>=1.4
 matplotlib>=3.8
 joblib>=1.3
-fpdf2>=2.8      # yalnız rapor PDF'i için (rapor/tez_olustur.py)
 pytest>=8.0     # yalnız testler için

@@ -113,7 +113,7 @@ otsentinel/
   live.py        canlı izleme sunucusu
   static/        canlı izleme ekranı
 tests/           birim testleri
-rapor/           proje raporu ve üretim betikleri
+rapor/           proje raporu (PDF)
 outputs/         örnek çıktı (grafikler, tablolar, olaylar)
 ```
 
